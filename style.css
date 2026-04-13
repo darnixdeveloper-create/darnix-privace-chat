@@ -1,0 +1,97 @@
+/* Darnix Private Chat System - Modern Dark UI */
+:root {
+    --bg: #0a0a0a;
+    --card: #151619;
+    --accent: #3b82f6;
+    --border: #262626;
+    --text: #e5e5e5;
+    --muted: #737373;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-bubble-user {
+    background-color: var(--accent);
+    color: white;
+    border-radius: 1rem 1rem 0 1rem;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.chat-bubble-admin {
+    background-color: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 1rem 1rem 1rem 0;
+    padding: 0.5rem 1rem;
+}
+
+.chat-bubble-user, .chat-bubble-admin {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-bubble-user:hover, .chat-bubble-admin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+#usersList button {
+    transition: all 0.2s ease;
+}
+
+#usersList button:hover:not(.bg-blue-500\/10) {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+}
+
+/* Animations */
+@keyframes messageEntrance {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+.animate-fade {
+    animation: messageEntrance 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#adminMessagesList, #messagesList {
+    scroll-behavior: smooth;
+}
+
+.bg-pattern {
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    background-attachment: fixed;
+}

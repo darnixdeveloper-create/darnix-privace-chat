@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Darnix Private Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#0a0a0a] text-white flex items-center justify-center min-h-screen p-4">
+    
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="w-full max-w-md z-10 animate-fade">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-500/20 text-blue-500 mb-4">
+                <i data-lucide="shield" size="32"></i>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight mb-2">Darnix Private Chat</h1>
+            <p class="text-gray-500">Ingia kwa kutumia Registration Number yako</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4 bg-[#151619] p-8 rounded-3xl border border-[#262626] shadow-2xl">
+            <div id="errorMsg" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center"></div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-medium uppercase tracking-wider text-gray-500 ml-1">Jina Kamili</label>
+                <div class="relative">
+                    <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                    <input type="text" id="name" required placeholder="Mfano: John Doe" class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-medium uppercase tracking-wider text-gray-500 ml-1">Registration Number</label>
+                <div class="relative">
+                    <i data-lucide="log-in" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                    <input type="text" id="regNumber" required placeholder="Mfano: DRX-2024-001" class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors font-mono">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-blue-500/20 mt-4 flex items-center justify-center gap-2">
+                Ingia Sasa
+            </button>
+            
+            <p class="text-center text-xs text-gray-500 mt-6">Huna Registration Number? Wasiliana na Admin.</p>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        const user = Storage.getCurrentUser();
+        if (user) {
+            window.location.href = user.role === 'admin' ? 'admin.html' : 'chat.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const regNumber = document.getElementById('regNumber').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (regNumber === 'ADMIN-001') {
+                Storage.setCurrentUser(DEFAULT_ADMIN);
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            const users = Storage.getUsers();
+            let user = users.find(u => u.regNumber === regNumber);
+            
+            if (!user) {
+                user = {
+                    id: 'user-' + Math.random().toString(36).substr(2, 9),
+                    name: name,
+                    regNumber: regNumber,
+                    role: 'user'
+                };
+                Storage.saveUser(user);
+            }
+
+            Storage.setCurrentUser(user);
+            window.location.href = 'chat.html';
+        });
+    </script>
+</body>
+</html>
